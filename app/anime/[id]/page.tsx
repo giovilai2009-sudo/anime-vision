@@ -27,17 +27,8 @@ export default function AnimePage() {
       .catch(() => setLoading(false));
   }, [id]);
 
-  if (loading) {
-    return (
-      <div className="min-h-screen bg-[#0a0c10] text-white flex items-center justify-center">
-        <div className="w-10 h-10 border-4 border-violet-600 border-t-transparent rounded-full animate-spin" />
-      </div>
-    );
-  }
-
-  if (!anime) {
-    return <div className="min-h-screen bg-[#0a0c10] text-white p-8">Anime non trovato.</div>;
-  }
+  if (loading) return <div className="min-h-screen bg-[#0a0c10] text-white flex items-center justify-center"><div className="w-10 h-10 border-4 border-violet-600 border-t-transparent rounded-full animate-spin" /></div>;
+  if (!anime) return <div className="min-h-screen bg-[#0a0c10] text-white p-8">Anime non trovato.</div>;
 
   return (
     <div className="min-h-screen bg-[#0a0c10] text-gray-100">
@@ -47,20 +38,14 @@ export default function AnimePage() {
             <span className="bg-gradient-to-r from-violet-500 to-indigo-500 bg-clip-text text-transparent">ANIME</span>
             <span className="text-white">VISION</span>
           </Link>
-          <Link href="/" className="px-4 py-1.5 rounded-full bg-white/5 hover:bg-white/10 text-xs font-semibold transition">
-            ← Torna al catalogo
-          </Link>
+          <Link href="/" className="px-4 py-1.5 rounded-full bg-white/5 hover:bg-white/10 text-xs font-semibold transition">← Torna al catalogo</Link>
         </div>
       </header>
-
       <main className="max-w-6xl mx-auto px-4 py-8">
         <h1 className="text-2xl md:text-4xl font-extrabold mb-6">{anime.title}</h1>
-
         <div className="mb-8 rounded-2xl overflow-hidden bg-black border border-white/10 shadow-2xl">
           {anime.trailer?.embed_url ? (
-            <div className="aspect-video w-full">
-              <iframe src={anime.trailer.embed_url} title={anime.title} className="w-full h-full" allowFullScreen />
-            </div>
+            <div className="aspect-video w-full"><iframe src={anime.trailer.embed_url} title={anime.title} className="w-full h-full" allowFullScreen /></div>
           ) : (
             <div className="aspect-video w-full bg-[#12151e] flex flex-col items-center justify-center text-gray-400 p-6 text-center">
               <p className="text-lg font-semibold text-white mb-1">Trailer non ancora disponibile</p>
@@ -68,17 +53,12 @@ export default function AnimePage() {
             </div>
           )}
         </div>
-
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 bg-[#12151e] p-6 rounded-2xl border border-white/10 mb-12">
-          <div>
-            <img src={anime.images?.jpg?.large_image_url} alt={anime.title} className="w-full rounded-xl shadow-lg" />
-          </div>
+          <div><img src={anime.images?.jpg?.large_image_url} alt={anime.title} className="w-full rounded-xl shadow-lg" /></div>
           <div className="md:col-span-3 space-y-4">
             <div className="flex flex-wrap gap-2">
               {anime.genres?.map((g: any) => (
-                <Link key={g.mal_id} href={`/?genre=${g.mal_id}`} className="bg-violet-600/20 hover:bg-violet-600/40 text-violet-300 text-xs font-semibold px-3 py-1 rounded-full transition">
-                  {g.name}
-                </Link>
+                <Link key={g.mal_id} href={`/?genre=${g.mal_id}`} className="bg-violet-600/20 hover:bg-violet-600/40 text-violet-300 text-xs font-semibold px-3 py-1 rounded-full transition">{g.name}</Link>
               ))}
             </div>
             <p className="text-gray-300 text-sm md:text-base leading-relaxed">{anime.synopsis || 'Nessuna trama disponibile.'}</p>
@@ -90,22 +70,14 @@ export default function AnimePage() {
             </div>
           </div>
         </div>
-
         {recommendations.length > 0 && (
           <section>
-            <h2 className="text-xl font-bold mb-4 flex items-center gap-2">
-              <span className="w-1.5 h-6 bg-violet-500 rounded-full inline-block" />
-              Potrebbe piacerti anche
-            </h2>
+            <h2 className="text-xl font-bold mb-4 flex items-center gap-2"><span className="w-1.5 h-6 bg-violet-500 rounded-full inline-block" />Potrebbe piacerti anche</h2>
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">
               {recommendations.map((rec: any) => (
                 <Link key={rec.entry.mal_id} href={`/anime/${rec.entry.mal_id}`} className="group bg-[#12151e] rounded-xl overflow-hidden border border-white/5 hover:border-violet-500/50 transition">
-                  <div className="aspect-[2/3] overflow-hidden">
-                    <img src={rec.entry.images?.jpg?.large_image_url} alt={rec.entry.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform" />
-                  </div>
-                  <div className="p-2.5">
-                    <h3 className="text-xs font-semibold line-clamp-2 group-hover:text-violet-400">{rec.entry.title}</h3>
-                  </div>
+                  <div className="aspect-[2/3] overflow-hidden"><img src={rec.entry.images?.jpg?.large_image_url} alt={rec.entry.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform" /></div>
+                  <div className="p-2.5"><h3 className="text-xs font-semibold line-clamp-2 group-hover:text-violet-400">{rec.entry.title}</h3></div>
                 </Link>
               ))}
             </div>

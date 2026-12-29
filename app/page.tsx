@@ -4,7 +4,6 @@ import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 
 const API = 'https://' + 'api.jikan.moe/v4';
-
 const GENRES = [
   { id: '', name: 'Tutti i Popolari' },
   { id: '1', name: 'Azione' },
@@ -123,8 +122,3 @@ export default function Home() {
     </Suspense>
   );
 }
-EOF~
-
-ù
-
-
