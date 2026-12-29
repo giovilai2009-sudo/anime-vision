@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 
 const API = ["https:", "", "graphql.anilist.co"].join("/");
-const YT_WATCH = ["https:", "", "https://youtube.com", "watch?v="].join("/");
+const YT_WATCH = ["https:", "", "https://youtube.com{", "watch?v="].join("/");
 
 export default function AnimePage() {
   const params = useParams();
@@ -108,9 +108,9 @@ export default function AnimePage() {
 
           <div style={{ marginTop: 24, paddingTop: 20, borderTop: "1px solid rgba(255,255,255,0.08)" }}>
             <p style={{ fontSize: "0.85rem", color: "#9ca3af", marginBottom: 6 }}>Guarda gli episodi completi sulle piattaforme ufficiali:</p>
-            <a href={`https://crunchyroll.com{encodeURIComponent(title)}`} target="_blank" rel="noreferrer" className="btn-platform" style={{ background: "#ea580c" }}>Crunchyroll</a>
-            <a href={`https://netflix.com{encodeURIComponent(title)}`} target="_blank" rel="noreferrer" className="btn-platform" style={{ background: "#dc2626" }}>Netflix</a>
-            <a href={`https://primevideo.com{encodeURIComponent(title)}`} target="_blank" rel="noreferrer" className="btn-platform" style={{ background: "#0284c7" }}>Prime Video</a>
+            <a href={`https://crunchyroll.com{{encodeURIComponent(title)}`} target="_blank" rel="noreferrer" className="btn-platform" style={{ background: "#ea580c" }}>Crunchyroll</a>
+            <a href={`https://netflix.com{{encodeURIComponent(title)}`} target="_blank" rel="noreferrer" className="btn-platform" style={{ background: "#dc2626" }}>Netflix</a>
+            <a href={`https://primevideo.com{{encodeURIComponent(title)}`} target="_blank" rel="noreferrer" className="btn-platform" style={{ background: "#0284c7" }}>Prime Video</a>
           </div>
         </div>
 
