@@ -1,4 +1,8 @@
-export const metadata = { title: "AnimeVision" };
+export const metadata = {
+  title: "AnimeTrama - Streaming Anime Legale, Trailer Ufficiali e Trame ITA",
+  description: "Scopri AnimeTrama: leggi le trame tradotte in italiano, guarda i trailer ufficiali HD e trova dove vedere gli anime in streaming legale in Italia.",
+  keywords: ["anime", "streaming anime", "anime ita", "trame anime", "trailer anime", "dove guardare anime"],
+};
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="it">

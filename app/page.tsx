@@ -90,8 +90,8 @@ function Catalogo() {
       <header>
         <div>
           <Link href="/" style={{ display: "flex", alignItems: "center", gap: 10, fontWeight: 900, fontSize: "1.3rem" }}>
-            <span style={{ background: "linear-gradient(135deg,#8b5cf6,#d946ef)", padding: "4px 10px", borderRadius: 10 }}>AV</span>
-            <span>ANIME<span style={{ color: "#a78bfa" }}>VISION</span></span>
+            <span style={{ background: "linear-gradient(135deg,#8b5cf6,#d946ef)", padding: "4px 10px", borderRadius: 10 }}>AT</span>
+            <span>ANIME<span style={{ color: "#a78bfa" }}>TRAMA</span></span>
           </Link>
           <div style={{ display: "flex", alignItems: "center", gap: 10, flex: 1, maxWidth: 460, justifyContent: "flex-end" }}>
             <form action="/" method="GET">

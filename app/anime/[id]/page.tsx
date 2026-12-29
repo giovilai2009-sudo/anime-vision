@@ -63,8 +63,8 @@ export default function AnimePage() {
       <header>
         <div>
           <Link href="/" style={{ display: "flex", alignItems: "center", gap: 10, fontWeight: 900, fontSize: "1.3rem" }}>
-            <span style={{ background: "linear-gradient(135deg,#8b5cf6,#d946ef)", padding: "4px 10px", borderRadius: 10 }}>AV</span>
-            <span>ANIME<span style={{ color: "#a78bfa" }}>VISION</span></span>
+            <span style={{ background: "linear-gradient(135deg,#8b5cf6,#d946ef)", padding: "4px 10px", borderRadius: 10 }}>AT</span>
+            <span>ANIME<span style={{ color: "#a78bfa" }}>TRAMA</span></span>
           </Link>
           <Link href="/" style={{ padding: "8px 16px", borderRadius: 12, background: "rgba(255,255,255,0.08)", fontSize: "0.85rem", fontWeight: 600 }}>← Torna al catalogo</Link>
         </div>
